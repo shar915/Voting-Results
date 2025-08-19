@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voting Application</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      color: #222;
+    }
+    header {
+      background: #222;
+      color: white;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .page {
+      display: none;
+      padding: 20px;
+    }
+    .active {
+      display: block;
+    }
+    .candidate {
+      background: white;
+      border-radius: 12px;
+      margin: 15px auto;
+      padding: 15px;
+      width: 250px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      font-size: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .candidate span {
+      font-size: 28px;
+    }
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #ff9800;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e68900;
+    }
+    nav {
+      margin-top: 20px;
+    }
+    nav button {
+      background: #4caf50;
+      margin: 5px;
+    }
+    #results h2 {
+      margin-bottom: 15px;
+    }
+    .result-box {
+      background: #fff;
+      padding: 12px;
+      margin: 10px auto;
+      width: 280px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      font-size: 18px;
+    }
+    .leader {
+      background: #ffd54f;
+      padding: 10px;
+      margin-top: 20px;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🏆 Voting Application 🗳️</header>
+
+  <!-- Voting Page -->
+  <div id="voting" class="page active">
+    <h2>Cast Your Vote!</h2>
+    <div class="candidate">
+      <span>🧑‍💼 Candidate A</span>
+      <button onclick="vote('A')">Vote</button>
+    </div>
+    <div class="candidate">
+      <span>👩‍🎓 Candidate B</span>
+      <button onclick="vote('B')">Vote</button>
+    </div>
+    <div class="candidate">
+      <span>👨‍🔧 Candidate C</span>
+      <button onclick="vote('C')">Vote</button>
+    </div>
+    <nav>
+      <button onclick="showPage('results')">View Results 📊</button>
+    </nav>
+  </div>
+
+  <!-- Results Page -->
+  <div id="results" class="page">
+    <h2>📊 Voting Results</h2>
+    <div class="result-box" id="resultA">Candidate A: 0 votes</div>
+    <div class="result-box" id="resultB">Candidate B: 0 votes</div>
+    <div class="result-box" id="resultC">Candidate C: 0 votes</div>
+    <div class="leader" id="leader">Leading Candidate: None</div>
+    <nav>
+      <button onclick="showPage('voting')">Back to Voting 🗳️</button>
+    </nav>
+  </div>
+
+  <script>
+    let votes = { A: 0, B: 0, C: 0 };
+
+    function vote(candidate) {
+      votes[candidate]++;
+      alert("✅ Vote casted for Candidate " + candidate);
+    }
+
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(page).classList.add('active');
+      if(page === 'results') updateResults();
+    }
+
+    function updateResults() {
+      document.getElementById('resultA').innerText = "🧑‍💼 Candidate A: " + votes.A + " votes";
+      document.getElementById('resultB').innerText = "👩‍🎓 Candidate B: " + votes.B + " votes";
+      document.getElementById('resultC').innerText = "👨‍🔧 Candidate C: " + votes.C + " votes";
+
+      let maxVotes = Math.max(votes.A, votes.B, votes.C);
+      let leader = "None";
+      if(maxVotes > 0) {
+        if(votes.A === maxVotes) leader = "🧑‍💼 Candidate A";
+        else if(votes.B === maxVotes) leader = "👩‍🎓 Candidate B";
+        else if(votes.C === maxVotes) leader = "👨‍🔧 Candidate C";
+      }
+      document.getElementById('leader').innerText = "🏅 Leading Candidate: " + leader;
+    }
+  </script>
+
+</body>
+</html>
